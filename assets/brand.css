@@ -3,6 +3,9 @@
 @font-face { font-family: "Figtree"; src: url("/assets/fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("/assets/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("/assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The hidden attribute must win over tool CSS such as ".tool fieldset label{display:inline-block}",
+   which showed every fee row on the engagement builder (2026-11-29). */
+[hidden] { display: none !important; }
 
 :root { --pt-ink: #141414; --pt-orange: #df6d3e; --pt-orange-soft: #f3a37f; --pt-cream: #f6efe6; --pt-dim: #a8a29a; }
 
