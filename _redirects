@@ -116,6 +116,16 @@
 /section-13 /section-13-rent-increase 301
 /form-4a /section-13-rent-increase 301
 
+# Products sold on sellertaxcalculator.co.uk/shop (2026-12-06): typed short links for videos and bios.
+# Social posts point here (or /t/<short> on TikTok), never at raw Polar checkout links: link-preview bots open
+# checkout sessions, and /shop gives the product its context and the Buy-click counter.
+/records https://sellertaxcalculator.co.uk/shop#sole-trader-pro 301
+/januarypack https://sellertaxcalculator.co.uk/shop#january-pack 301
+/uctracker https://sellertaxcalculator.co.uk/shop#uc-tracker 301
+/sellerkit https://sellertaxcalculator.co.uk/shop#seller-kit 301
+/taxkit https://sellertaxcalculator.co.uk/shop#se-kit 301
+/taxshop https://sellertaxcalculator.co.uk/shop 301
+
 # TikTok-only typed addresses: count, then forward to /<short> (see t/index.html)
 /t/* /t/ 200
 
