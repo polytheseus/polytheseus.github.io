@@ -1,3 +1,9 @@
+# Phase 1 consolidation (Dom, 2026-12-06, marketing/GOOGLE-PLAN.md): duplicate tax guides moved to the seller site
+/trades-skills/guides/cis-tax-refund-calculator https://sellertaxcalculator.co.uk/cis-tax-rebate-calculator 301
+/trades-skills/guides/cis-tax-refund-calculator.html https://sellertaxcalculator.co.uk/cis-tax-rebate-calculator 301
+/bookkeeper-skills/guides/making-tax-digital-income-tax https://sellertaxcalculator.co.uk/making-tax-digital-sole-trader 301
+/bookkeeper-skills/guides/making-tax-digital-income-tax.html https://sellertaxcalculator.co.uk/making-tax-digital-sole-trader 301
+
 # Short pack URLs for video end cards and bios (easy to type when links are not clickable)
 /teacher /teacher-skills/ 301
 /bookkeeper /bookkeeper-skills/ 301
@@ -8,8 +14,8 @@
 /self-assessment-fees /bookkeeper-skills/guides/how-much-to-charge-for-self-assessment-tax-return 301
 /questionnaire /bookkeeper-skills/guides/year-end-client-questionnaire#builder 301
 /questionnaires /bookkeeper-skills/guides/year-end-client-questionnaire#builder 301
-/mtd /bookkeeper-skills/guides/making-tax-digital-income-tax#checker 301
-/mtd-checker /bookkeeper-skills/guides/making-tax-digital-income-tax#checker 301
+/mtd https://sellertaxcalculator.co.uk/making-tax-digital-sole-trader#checker 301
+/mtd-checker https://sellertaxcalculator.co.uk/making-tax-digital-sole-trader#checker 301
 /queries /bookkeeper-skills/guides/uncategorised-transactions-client-queries#builder 301
 /query-list /bookkeeper-skills/guides/uncategorised-transactions-client-queries#builder 301
 /engagement /bookkeeper-skills/guides/engagement-letter-template#builder 301
@@ -130,9 +136,9 @@
 /t/* /t/ 200
 
 # Download counter: every /get/<pack>/<action> path serves get/index.html (see that file)
-/cis /trades-skills/guides/cis-tax-refund-calculator 301
-/cis-refund /trades-skills/guides/cis-tax-refund-calculator 301
-/cis-rebate /trades-skills/guides/cis-tax-refund-calculator 301
+/cis https://sellertaxcalculator.co.uk/cis-tax-rebate-calculator 301
+/cis-refund https://sellertaxcalculator.co.uk/cis-tax-rebate-calculator 301
+/cis-rebate https://sellertaxcalculator.co.uk/cis-tax-rebate-calculator 301
 /mileage /mileage-allowance-calculator 301
 /mileage-allowance /mileage-allowance-calculator 301
 /55p /mileage-allowance-calculator 301
