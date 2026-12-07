@@ -76,7 +76,7 @@
 
   // input: { other, rent, rentPer: "month"|"year", costs (a year), interest, interestPer, broughtForward, scottish }
   function calc(input) {
-    if (input.scottish) return { error: "This calculator uses the rates for England, Wales and Northern Ireland. For 2027 to 2028 the Scottish Government proposes its own property rates (25%, 26%, 27%, 48%, 51% and 54%, draft Budget of 3 December 2026, to be voted on in February), so Scottish taxpayers can't use it yet." };
+    if (input.scottish) return { error: "This calculator uses the rates for England, Wales and Northern Ireland. For 2027 to 2028 the Scottish Government proposes its own property rates (25%, 26%, 27%, 48%, 51% and 54%, draft Budget of 3 December 2026, to be voted on in February), so Scottish taxpayers can't use it. For Scotland, see the Scotland landlord tax calculator at sellertaxcalculator.co.uk/scotland-landlord-tax-calculator." };
     var other = num(input.other), rent = num(input.rent), costs = num(input.costs), interest = num(input.interest), bf = num(input.broughtForward);
     if ([other, rent, costs, interest, bf].some(isNaN)) return { error: "Enter amounts as numbers, e.g. 1150 or 32,000." };
     var rp = PER[input.rentPer || "month"], ip = PER[input.interestPer || "month"];
