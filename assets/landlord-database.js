@@ -2,7 +2,7 @@
 // Finds each property's regional registration window, works out the pro-rated first fee with
 // the formula the service uses, and writes a per-property checklist. Runs in the browser and in
 // node (module.exports) for tests. Nothing typed is sent anywhere.
-// Rules (checked 30 Oct 2026): gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords
+// Rules (checked 30 Oct 2026; start page, payment and accounts re-read 15 Dec 2026): gov.uk/guidance/register-your-rental-property-service-guidance-for-landlords
 //   (first published 29 Oct 2026) and its attachment "Regions of England and their local councils" (PDF).
 // Fee: £65 per property per year, no VAT. Renewal date for every property = 1 year from the first
 //   property registered. Formula: (fee / year_length) * (remaining_days - free_days), rounded down
@@ -150,19 +150,19 @@
     L.push("Planned registration date: " + r.register + ". Renewal date for every property: " + r.renewalShort + ".");
     L.push("");
     L.push("Before you start");
-    L.push("[ ] GOV.UK One Login set up (paper application if you don't have digital access)");
-    L.push("[ ] Correspondence address in England or Wales");
+    L.push("[ ] GOV.UK One Login set up, one per landlord account: you as an individual and each company or organisation you let through need separate ones (no digital access? the helpdesk, 0303 444 7000, can post a paper form)");
+    L.push("[ ] Your full name, date of birth, phone, email and home address\n[ ] Correspondence address in England or Wales (overseas landlords can use their agent's or solicitor's)");
     L.push("[ ] Joint owners: each one registers as a landlord; one adds the property and invites the others");
-    L.push("[ ] A way to pay " + money(r.each) + " per property now, then £65 per property a year");
+    L.push("[ ] Debit or credit card, Apple Pay or Google Pay: " + money(r.each) + " per property now (each paid separately; your agent can't pay for you), then £65 per property a year");
     r.properties.forEach(function (p) {
       L.push("");
       L.push(p.label + " (" + p.region + ", window " + p.start + " to " + p.end + (p.let ? ", register by " + p.end + ")" : ", not let yet)"));
-      L.push("[ ] Address, number of bedrooms, current rental status");
-      L.push("[ ] Contact details for any managing agent, superior landlord or freeholder");
-      if (p.gas) L.push("[ ] Gas safety record dated within the last 12 months");
+      L.push("[ ] Address, property type, number of bedrooms, whether it's occupied");
+      L.push("[ ] Freehold, leasehold or not owned; freeholder's name and email or address if you don't own the freehold outright; anyone else in the chain (head lease, rent-to-rent)\n[ ] Joint landlords' and property manager's email addresses");
+      if (p.gas) L.push("[ ] Gas safety record dated within the last 12 months (issue date to hand)");
       else L.push("[ ] No gas supply (no gas safety record needed)");
-      L.push("[ ] Electrical safety report (EICR): within 5 years or the earlier date it gives, remedial work done");
-      L.push("[ ] Energy Performance Certificate: in date (10 years), rating E or above to let");
+      L.push("[ ] Electrical safety: EICR expiry date (within 5 years or the earlier date it gives, remedial work done) or the EIC issue date");
+      L.push("[ ] Energy Performance Certificate: in date (10 years), rating E or above to let; EPC number in case the register lookup fails; any MEES exemption details");
       L.push("[ ] Tenancy: start date, rent and how often it's paid");
       L.push("[ ] Licence number and expiry (HMO, additional or selective), if the property has one");
     });
@@ -172,6 +172,7 @@
     L.push("[ ] Any change or renewed certificate updated within 28 days (new tenancy, rent change, new gas record, new agent)");
     L.push("[ ] Fee receipts kept with your property expenses for your tax return");
     L.push("");
+    L.push("Register at gov.uk/register-your-rental-property. Help: 0303 444 7000 or registerrentalproperty@communities.gov.uk (Mon-Fri 9am-6pm).");
     L.push("Check the gov.uk guidance \"Register your rental property service: guidance for landlords\" before you register. General information, not legal advice.");
     return L.join("\n");
   }
