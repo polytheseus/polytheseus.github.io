@@ -76,3 +76,22 @@
 .pt-try textarea { width: 100%; font: inherit; font-size: 15px; line-height: 1.45; padding: 10px 12px; border: 1px solid rgba(0,0,0,.2); border-radius: 10px; background: #fcfcfa; color: inherit; resize: vertical; }
 .pt-try-go { margin: 10px 0 4px; }
 .pt-try-msg { min-height: 1.2em; margin: 4px 0; font-weight: 600; }
+
+/* Site search in the top bar (assets/search.js, built by ops/builds/build-site-search.py, 2026-12-24).
+   Searches polytheseus.com and sellertaxcalculator.co.uk pages; second full-width row on phones. */
+.pt-bar-in { height: auto; min-height: 56px; flex-wrap: wrap; }
+.pt-bar .site-search { position: relative; flex: 1 1 220px; max-width: 360px; margin: 0; }
+.pt-bar .site-search input { width: 100%; box-sizing: border-box; font: 500 15px/1.2 "Figtree", system-ui, sans-serif; padding: 9px 12px 9px 34px; border: 1px solid #3a3a3a; border-radius: 999px; color: #fff; background: #222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9c2b8' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center; }
+.pt-bar .site-search input::placeholder { color: #b5aea5; }
+.pt-bar .site-search input:focus { outline: 2px solid var(--pt-orange); outline-offset: 1px; }
+.pt-bar .ss-results { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 50; background: #fff; color: var(--pt-ink); border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.28); max-height: 70vh; overflow-y: auto; min-width: min(440px, 92vw); font-weight: 400; line-height: 1.35; }
+.pt-bar .ss-results ul { list-style: none; margin: 0; padding: 4px; }
+.pt-bar .ss-results a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--pt-ink); text-decoration: none; }
+.pt-bar .ss-results a strong { display: block; font-weight: 700; font-size: 15px; color: #a3431b; }
+.pt-bar .ss-results a span { display: block; color: #555; font-size: 13.5px; margin-top: 3px; }
+.pt-bar .ss-results a span.ss-site { display: inline; margin-left: 6px; font-size: 12px; color: #666; }
+.pt-bar .ss-results a:hover, .pt-bar .ss-results a:focus, .pt-bar .ss-results a.ss-on { background: var(--pt-cream); }
+.pt-bar .ss-none { margin: 0; padding: 12px 14px; color: #555; font-size: 14px; }
+.pt-bar .ss-none a { color: #a3431b; }
+@media (max-width: 640px) { .pt-bar .site-search { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 10px; } .pt-bar .ss-results { min-width: 0; } }
+@media print { .pt-bar .site-search { display: none; } }
