@@ -41,6 +41,34 @@
   </div>
 </nav>
 <!-- /pt:bar -->
+<!-- pt:vids -->
+<style>
+.vt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0 6px}
+.vt{display:block;background:#fff;border:2px solid var(--ink,#24272b);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink,#24272b);min-height:70px}
+.vt[hidden]{display:none}
+.vt strong{display:block;font-size:17px;line-height:1.3}
+.vt span{display:block;font-size:14px;line-height:1.35;color:#5d6268;margin-top:3px}
+.vt:hover,.vt:focus{background:#fff3e8}
+.pt-vids{background:#fff3e8;border-bottom:1px solid #eadfce;padding:14px 16px 16px}
+.pt-vids-in{max-width:1080px;margin:0 auto}
+.pt-vids h2{font-size:20px;margin:0}
+.pt-vids p.vt-more{margin:4px 0 0;font-weight:700}
+@media(max-width:560px){.vt-grid{grid-template-columns:1fr 1fr;gap:8px}.vt{padding:10px 11px}.vt strong{font-size:15px}.vt span{font-size:13px}}
+</style>
+<section class="pt-vids" aria-labelledby="vids-h"><div class="pt-vids-in">
+<h2 id="vids-h">Here from one of our videos? Tap your topic</h2>
+<div class="vt-grid">
+<a class="vt" href="https://sellertaxcalculator.co.uk/household-energy-payment-2027#checker" data-until="2027-05-31"><strong>£100 Household Energy Payment</strong><span>Will you get it? Do you need to act?</span></a>
+<a class="vt" href="https://sellertaxcalculator.co.uk/christmas-benefit-payment-dates#checker" data-until="2027-01-04"><strong>Universal Credit New Year pay date</strong><span>Due 1 January? When it&#x27;s paid, and how long it has to last</span></a>
+<a class="vt" href="https://sellertaxcalculator.co.uk/benefit-payment-dates-2027" data-from="2027-01-05" hidden><strong>Benefit pay dates 2027</strong><span>Universal Credit, State Pension and more: every bank holiday change</span></a>
+<a class="vt" href="https://sellertaxcalculator.co.uk/first-self-assessment-tax-return" data-until="2027-01-31"><strong>Tax return due 31 January</strong><span>Do you need one, what to fill in, how to pay</span></a>
+<a class="vt" href="https://sellertaxcalculator.co.uk/cant-pay-self-assessment-bill" data-from="2027-02-01" hidden><strong>Can&#x27;t pay your tax bill?</strong><span>Time to Pay, step by step</span></a>
+<a class="vt" href="https://sellertaxcalculator.co.uk/guides#money"><strong>Money tools</strong><span>Budgets, debts, No Spend January, pay dates</span></a>
+</div>
+<p class="vt-more"><a href="/videos">Every tool from our TikTok and YouTube videos &rarr;</a></p>
+</div></section>
+<script>(function(){var n=new Date();document.querySelectorAll("[data-until],[data-from]").forEach(function(e){var u=e.getAttribute("data-until"),f=e.getAttribute("data-from");if(u&&n>new Date(u+"T23:59:59"))e.remove();else if(f&&n>=new Date(f+"T00:00:00"))e.hidden=false;});})();</script>
+<!-- /pt:vids -->
 
 <header class="hero">
   <div class="wrap hero-in">
