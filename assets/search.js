@@ -169,3 +169,73 @@
   var m = location.search.match(/[?&]q=([^&]*)/);
   if (m) { input.value = decodeURIComponent(m[1].replace(/\+/g, ' ')); render(); }
 })();
+
+// "Back to <topic> help" line (2026-12-25). A tap on a chooser card (main.uchelp a.pop on the /*-help pages)
+// remembers the chooser in sessionStorage (this tab only, nothing sent). If the next page is the card's target,
+// a small line above the page header offers the way back, so a mis-tap on a phone isn't a dead end. Any other
+// page clears it. Counter: a tap loads https://polytheseus.com/get/stc/back-<chooser>.<page> in a hidden frame.
+(function () {
+  var KEY = 'chooserBack';
+  function norm(p) { return (p || '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+  var here = norm(location.pathname);
+  var ss;
+  try { ss = window.sessionStorage; ss.getItem(KEY); } catch (e) { return; }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('main.uchelp a.pop');
+    if (!a || a.host !== location.host) return;
+    var h1 = document.querySelector('h1');
+    var label = ((h1 && h1.textContent) || document.title).split(':')[0].trim();
+    if (!/help$/i.test(label)) label += ' help';
+    try { ss.setItem(KEY, JSON.stringify({ from: here, label: label, to: norm(a.pathname), t: Date.now() })); } catch (err) {}
+  }, true);
+  var rec = null;
+  try { rec = JSON.parse(ss.getItem(KEY) || 'null'); } catch (e) {}
+  if (!rec || here === rec.from) return;
+  if (here !== rec.to || Date.now() - rec.t > 30 * 60 * 1000) { ss.removeItem(KEY); return; }
+  function show() {
+    var anchor = document.querySelector('header.site-header') || document.querySelector('main');
+    if (!anchor || document.querySelector('.chooser-back')) return;
+    var st = document.createElement('style');
+    st.textContent = '.chooser-back{max-width:760px;margin:10px auto 0;padding:0 20px;font-size:15px;scroll-margin-top:8px}' +
+      '.chooser-back a{display:inline-block;padding:6px 0;font-weight:600}';
+    document.head.appendChild(st);
+    function line() {
+      var p = document.createElement('p');
+      p.className = 'chooser-back';
+      var a = document.createElement('a');
+      a.href = rec.from;
+      a.textContent = '\u2190 Not the right page? Back to ' + rec.label;
+      p.appendChild(a);
+      a.addEventListener('click', back);
+      return p;
+    }
+    anchor.parentNode.insertBefore(line(), anchor);
+    // Chooser cards mostly link to a form anchor (#rrForm), so the page opens scrolled past the header:
+    // put a second copy just above the anchored element and keep it in view.
+    var tgt = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (tgt && tgt.parentNode && !/^(TR|TD|TH|LI|TBODY|OPTION|SUMMARY)$/.test(tgt.tagName) &&
+        anchor.compareDocumentPosition(tgt) & Node.DOCUMENT_POSITION_FOLLOWING) {
+      var p2 = line();
+      p2.style.margin = '0 0 8px'; p2.style.padding = '0';
+      tgt.parentNode.insertBefore(p2, tgt);
+      var keep = function () { p2.scrollIntoView({ block: 'start' }); };
+      if (document.readyState === 'complete') setTimeout(keep, 50);
+      else window.addEventListener('load', function () { setTimeout(keep, 50); });
+    }
+    function back(e) {
+      var page = here.replace(/^\/+/, '').replace(/\//g, '~') || 'home';
+      var f = document.createElement('iframe');
+      f.hidden = true; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+      f.src = 'https://polytheseus.com/get/stc/back-' + rec.from.replace(/^\/+/, '') + '.' + page;
+      document.body.appendChild(f);
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var ref = '';
+      try { ref = norm(new URL(document.referrer).pathname); } catch (err) {}
+      var done = 0;
+      function go() { if (done) return; done = 1; if (ref === rec.from && history.length > 1) history.back(); else location.href = rec.from; }
+      f.onload = go; setTimeout(go, 700);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+})();
