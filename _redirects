@@ -206,4 +206,5 @@
 /mileage-allowance https://sellertaxcalculator.co.uk/self-employed-mileage-allowance 301
 /55p https://sellertaxcalculator.co.uk/self-employed-mileage-allowance 301
 /shift https://sellertaxcalculator.co.uk/universal-credit-work-allowance-calculator?h=20#extra-hours 302
+/doubletime https://sellertaxcalculator.co.uk/universal-credit-work-allowance-calculator?h=8&x=2&once=1#extra-hours 302
 /get/* /get/ 200
